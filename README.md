@@ -1,19 +1,49 @@
-# Gulf & Middle East Intelligence Skill
+# Gulf + Middle East Intelligence Skill
 
 **Analyze Gulf and Middle East exposure through banking, energy flows, and maritime chokepoints.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)](STATUS.md)
 
-A Gulf & Middle East specialist skill for AI agents preparing evidence-aware decision memos. Iran/GCC actor distinctions, correspondent banking, energy flows, and shipping alternatives.
+A regional specialist skill for AI agents: Iran sanctions exposure, GCC banking and sovereign wealth, energy, and maritime chokepoint risk. Mechanism first, evidence-aware.
 
-[Try the skill](#start-with-the-skill) · [Worked examples](examples/README.md) · [Source guide](docs/source-guide.md) · [Evaluation status](STATUS.md)
+Give it a decision in this region, a vessel voyage, a counterparty, a co-investment, and it asks for a memo that separates:
 
-Use it when a general policy memo misses the region's mechanisms: Iran/GCC and Iraq exposure, correspondent banking, ownership, sovereign capital, energy flows, and shipping chokepoints such as the Hormuz, Bab el-Mandeb, and Red Sea routes.
+- what is known, with sources and dates
+- what is assumed
+- what is unknown or unresolved
+- how the risk transmits (mechanism, not headline)
+- what would change the decision
 
-This is a reasoning skill and a structured decision framework, not a live intelligence feed. The included experimental MCP server implements two deterministic tools: `estimate_chokepoint_bypass`, which only combines caller-supplied figures (each with a caller-stated source) into route days, fuel and cost ranges, and `compare_entity_records`, which only lists field values two caller-supplied records share; its screening tools still return `not_implemented`. It does not retrieve live intelligence, screen counterparties, or issue clearances.
+These are requested output properties. Inspect the actual memo and its sources; loading a skill does not guarantee analytical quality.
+
+## See the problem it catches
+
+A vessel transits the Strait of Hormuz. A generic memo says "geopolitical risk". This skill asks the questions that change the decision: is it a dark-fleet or ship-to-ship transfer pattern? Is the owner on the OFAC SDN list? What happens to the route, the premium, and the exposure if Hormuz closes?
+
+The worked example [Hormuz shipping disruption](examples/hormuz-shipping-disruption.md) frames war-risk exposure for a shipping insurer as a risk corridor, not a point estimate. It is an illustrative packet: recheck current primary sources before reuse. [Dark-fleet and sanctioned oil](examples/user-provided-sources-dark-fleet-sanctioned-oil.md) shows the same discipline on user-supplied sources.
+
+This is a reasoning skill and a structured decision framework, not a live intelligence feed. The included experimental MCP server implements two deterministic tools over caller-supplied figures (`estimate_chokepoint_bypass` and `compare_entity_records`, each input carrying a caller-stated source); its three screening tools still return `not_implemented`. It does not retrieve live intelligence, screen counterparties, or issue clearances.
 
 For MCP calculations, use the units named by the input fields and the scenario currency. Optional `unit` labels are checked against those units. Record comparisons expose fixed `record_a` and `record_b` fields in match rows. Existing caller-label aliases are included when they do not collide with a fixed field.
+
+## How to use it
+
+1. Load the root [SKILL.md](SKILL.md), the complete runtime-neutral contract.
+2. Add one runtime overlay: [Claude](runtimes/claude/SKILL.md) or [Codex](runtimes/codex/SKILL.md).
+3. For a recurring practice, use the [cold-start interview](docs/cold-start-interview.md) to establish decision context and a practice profile.
+
+One root contract, two runtime overlays. The short file under `skills/gulf-middle-east/` is Claude Code packaging that attaches the root contract and the Claude overlay; it is not a fourth skill.
+
+## Where it fits
+
+- **Think (general):** [Global Think Tank Analyst](https://github.com/vassiliylakhonin/global-think-tank-analyst), the general decision-memo method. An optional companion, not a requirement: the root contract stands on its own.
+- **Think (regional):** this repo, Gulf + Middle East. Maritime chokepoints, Iran/GCC mechanisms, energy and banking exposure.
+- **Think (regional):** [Central Asia + Caspian](https://github.com/vassiliylakhonin/central-asia-caspian-hybrid-intelligence-skill), the land-corridor sibling.
+- **Check:** [Agenda Intelligence MD](https://github.com/vassiliylakhonin/agenda-intelligence-md), deterministic checks on the memo's claim/source packet.
+- **Authorize:** [Vizier](https://github.com/vassiliylakhonin/vizier), allows or blocks the action.
+
+AI drafts. Humans decide.
 
 ## Start with the skill
 
