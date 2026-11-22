@@ -23,10 +23,10 @@ For each archetype: mechanism → typical indicators → evidence needed → com
 ## 2. Dark-fleet and ship-to-ship (STS) transfers
 
 - **Mechanism:** sanctioned or restricted oil (Iranian, Russian, Venezuelan) is moved via a parallel tanker fleet that disables or spoofs AIS, conducts STS transfers in international waters, swaps documentation, and delivers to permissive buyers (often Chinese teapot refiners, Indian refiners during permissive windows).
-- **Typical indicators:** vessels with frequent flag changes, ownership through opaque single-vessel companies in Marshall Islands or similar registries, AIS gaps in Persian Gulf or eastern Mediterranean STS zones, mismatched cargo manifests.
+- **Typical indicators:** vessels with frequent flag changes, ownership through opaque single-vessel companies in Marshall Islands or similar registries, AIS gaps in Persian Gulf or eastern Mediterranean STS zones, mismatched cargo manifests; regional GPS spoofing that displaces whole vessel groups at once (physically implausible motion correlated across ships) - a different signature from single-vessel AIS gaps or self-spoofing, and one measured studies tie to sanctions-evasion and conflict-adjacent interference.
 - **Evidence needed:** AIS data (Kpler, TankerTrackers, Lloyd's List Intelligence), classification society records, flag-state registries, cargo manifests where available, OFAC vessel designations.
 - **False positives:** legitimate AIS gaps in coverage areas, routine STS for blending or lightering, normal flag changes for fleet management.
-- **Watch-next triggers:** OFAC vessel designations; new G7 price-cap enforcement guidance; flag-state crackdowns; insurance-club expulsions.
+- **Watch-next triggers:** OFAC vessel designations; new G7 price-cap enforcement guidance; flag-state crackdowns; insurance-club expulsions; published AIS/GNSS-spoofing measurements or provider advisories covering the Gulf, the Hormuz approaches, or known STS zones.
 - **Mitigation questions:** energy trader — counterparty refiner due diligence and cargo provenance; shipping insurer — vessel-history screening; bank — trade-finance LC scrutiny on Gulf-origin cargoes.
 - **What would make this memo wrong:** the AIS gap or flag change has a documented innocent explanation (coverage gap, routine lightering, fleet management); cargo provenance documentation withstands scrutiny; or vessel-level claims rest on a single provider's estimate that the memo did not cross-check.
 - **Observable indicators (with sources):**
@@ -65,7 +65,7 @@ For each archetype: mechanism → typical indicators → evidence needed → com
 ## 5. Maritime chokepoint disruption (Hormuz, Bab-el-Mandeb)
 
 - **Mechanism:** Hormuz, Bab-el-Mandeb, and the Red Sea / Suez approaches are concentrated chokepoints for global oil and LNG flows. Disruption (Iranian harassment, mining incidents, Houthi anti-ship missile and drone attacks, vessel seizures) raises war-risk insurance premiums, forces routing diversion (Cape of Good Hope), and creates corridor-specific oil-price corridors rather than point forecasts.
-- **Typical indicators:** war-risk insurance premium changes; tanker-traffic deviations visible in AIS aggregate data; reroute decisions by major shipping lines (Maersk, MSC, CMA CGM) and tanker operators; freight-rate spikes; insurance-club advisories.
+- **Typical indicators:** war-risk insurance premium changes; tanker-traffic deviations visible in AIS aggregate data; reroute decisions by major shipping lines (Maersk, MSC, CMA CGM) and tanker operators; freight-rate spikes; insurance-club advisories; persistent GPS spoofing around a chokepoint - in the arXiv:2609.37676 measurement, spoofing in the Strait of Hormuz ran over a year before the 2026 escalation and the Red Sea spoofing behind the MSC Antonia grounding ran months before the incident, so spoofing can be a leading indicator of disruption, not only a symptom of it.
 - **Evidence needed:** IEA/EIA monthly reports for supply impact; IMO incident reports; war-risk insurance market data; AIS aggregate traffic data; carrier announcements.
 - **False positives:** routine fleet repositioning, weather-related reroutes, single-incident misreads as pattern.
 - **Watch-next triggers:** new named closure or seizure incident; ceasefire status changes; Houthi attack pattern shifts; US Fifth Fleet posture changes.

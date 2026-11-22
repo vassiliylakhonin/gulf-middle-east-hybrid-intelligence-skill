@@ -79,6 +79,13 @@ or other topic in this catalogue has been re-verified.
 - **Freshness horizon for derived claims:** 3 months.
 - **Last reviewed:** 2026-11-10 - routing verified against primary sources. UKMTO and JMIC reporting confirm an active incident pattern in the Strait of Hormuz with transits materially below normal as of the check date; treat posture as volatile and re-check the latest JMIC update at point of use. Specific incidents, counts, and transit numbers belong in memos with citation, not here.
 
+### Topic: AIS/GNSS spoofing as a leading chokepoint indicator
+- **Why it matters:** The first large-scale measurement of maritime GPS spoofing (arXiv:2609.37676; AIS data from over 367,000 vessels, late November 2024 to early February 2025) found persistent spoofing in the Strait of Hormuz over a year before the 2026 Iran war brought transits to a near-standstill, and the Red Sea spoofing behind the MSC Antonia grounding running months before the incident. Spoofing can therefore precede visible chokepoint escalation, and while it runs, every AIS-derived transit count or dark-fleet position claim a memo makes is degraded.
+- **What to re-verify:** Whether spoofing or GPS interference is currently reported in the Gulf, the Hormuz approaches, Bab el-Mandeb, or the Red Sea; whether any AIS-derived figure a memo relies on comes from a period or area with reported interference; follow-up measurements to the 2026 study.
+- **Where to verify:** UKMTO and JMIC advisories; IMO reporting; maritime-risk provider advisories; published measurement studies and their follow-ups. This skill holds no AIS data and cannot run detection itself.
+- **Freshness horizon for derived claims:** 90 days, and always re-check before relying on AIS-derived figures.
+- **Last reviewed:** Not yet verified - topic added 2026-11-22 from a single preprint (arXiv:2609.37676). The study is a measurement method with a fixed 2024-2025 window, not a current-status claim; current spoofing status in the named waters has not been verified.
+
 ### Topic: Dark-fleet and STS transfer patterns
 - **Why it matters:** Sanctioned-crude flows, vessel-identity manipulation, and ship-to-ship transfer patterns shift continuously. Specific vessel claims age within weeks. Note: detection of dark-fleet activity is explicitly outside this skill's claimed capabilities (see `AGENTS.md`).
 - **What to re-verify:** Specific vessel status in OFAC list; AIS gaps and re-flagging events from competent providers; sector enforcement actions naming vessels.

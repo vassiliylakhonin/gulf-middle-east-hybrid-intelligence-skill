@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added AIS/GNSS-spoofing indicators to the dark-fleet / STS and maritime
+  chokepoint archetypes, and a currency-watch topic on spoofing as a leading
+  chokepoint indicator. Method basis: arXiv:2609.37676, the first
+  large-scale measurement of maritime GPS spoofing (AIS data, late 2024 to
+  early 2025); a single preprint, and its detection pipeline needs global
+  AIS data this skill does not hold, so the addition is a watch indicator,
+  not a detection capability.
+
 - Added the second implemented MCP tool, `compare_entity_records`: a field-overlap
   list for two caller-supplied entity records (names, addresses, phones, emails,
   websites, directors, shareholders, signatories, registered agents, registration
