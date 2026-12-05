@@ -2,9 +2,9 @@
 
 An **active reminder** of fast-moving topics in the region that any source-backed memo should re-verify against current primary sources before relying on. This is **not** a database of current facts. The skill does not retrieve sources. Treat entries below as the list of *what to check now*, not as confirmed status.
 
-**Topic catalogue reviewed:** 2026-09-30
-**Primary-source status:** four topics re-checked against live primary sources on 2026-11-10 (OFAC Iran designations and General Licenses; Red Sea / Bab-el-Mandeb; Hormuz; dark-fleet / STS) - see each topic's `Last reviewed`. All other topic claims remain unverified except the UK list migration documented below.
-**Previous catalogue review:** 2026-05-15
+**Topic catalogue reviewed:** 2026-12-05
+**Primary-source status:** two further topics partly re-checked on 2026-12-05 (OPEC+ posture, MENAFATF / FATF; see each entry); four topics re-checked against live primary sources on 2026-11-10 (OFAC Iran designations and General Licenses; Red Sea / Bab-el-Mandeb; Hormuz; dark-fleet / STS) - see each topic's `Last reviewed`. All other topic claims remain unverified except the UK list migration documented below.
+**Previous catalogue review:** 2026-09-30
 **Staleness rule:** any entry older than **90 days** must be re-verified before use. A stale watch list is worse than no watch list — it looks current while being wrong.
 
 ---
@@ -121,7 +121,7 @@ or other topic in this catalogue has been re-verified.
 - **What to re-verify:** Latest MENAFATF plenary statements; specific country MER / follow-up status; FATF public statements.
 - **Where to verify:** MENAFATF reports and statements; FATF country pages.
 - **Freshness horizon for derived claims:** 3 months follow-ups, 12 months MER findings.
-- **Last reviewed:** [unverified] - topic added 2026-05-15; not re-checked in the 2026-11-10 pass. Re-verify against primary sources before deriving claims.
+- **Last reviewed:** 2026-12-05, partial. Read the FATF October 2026 plenary outcomes page (fatf-gafi.org, primary) and the WAM report on the 43rd MENAFATF plenary of 2026-11-26 (state news agency). Country-level ratings, grey-list status of individual Gulf and MENA jurisdictions and MENAFATF mutual-evaluation follow-ups were **not** checked; label derived claims `[verify]`.
 
 ## Energy markets and OPEC+
 
@@ -130,7 +130,7 @@ or other topic in this catalogue has been re-verified.
 - **What to re-verify:** Latest OPEC and OPEC+ communiqués; MOMR; specific country quota changes; sector reporting cross-checked.
 - **Where to verify:** OPEC and OPEC+ statements; MOMR; IEA OMR; credible secondary cross-checked.
 - **Freshness horizon for derived claims:** 1 month for production decisions; 3 months for structural framing.
-- **Last reviewed:** [unverified] - topic added 2026-05-15; not re-checked in the 2026-11-10 pass. Re-verify against primary sources before deriving claims.
+- **Last reviewed:** 2026-12-05, partial. Read the OPEC press release on the 2026-11-29 meeting of seven OPEC+ countries (opec.org, primary). Quota levels, MOMR and individual country compliance were **not** checked; label derived production claims `[verify]`.
 
 ### Topic: Iran crude export volumes and destination patterns
 - **Why it matters:** Sanctioned-crude flows, destination concentration (China dominance), and STS-laundering patterns affect enforcement and secondary-sanctions exposure analysis.

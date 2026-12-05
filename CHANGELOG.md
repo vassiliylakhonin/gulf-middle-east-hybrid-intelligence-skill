@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Freshness pass 2026-12-05: `docs/currency-watch.md` catalogue re-dated and two never-checked topics (OPEC+ posture, MENAFATF / FATF) partly re-checked, each entry stating what was and was not checked; the other unverified topics stay unverified. Four May-2026 examples got a "past its source-guide horizons, not re-verified" notice. No example content was rewritten or re-dated.
 - Added AIS/GNSS-spoofing indicators to the dark-fleet / STS and maritime
   chokepoint archetypes, and a currency-watch topic on spoofing as a leading
   chokepoint indicator. Method basis: arXiv:2609.37676, the first

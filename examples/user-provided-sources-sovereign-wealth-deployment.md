@@ -5,6 +5,7 @@
 **Audience:** Target company board and legal counsel; co-investor compliance and investment committee.
 **Time horizon:** Investment duration (typically 3–10 years), with near-term (12-month) governance focus.
 **Evidence mode:** `user-provided sources`.
+**Freshness status, checked 2026-12-05: past its source-guide horizons.** The sources behind this example were retrieved in May 2026 or earlier, more than 6 months ago, which is stale by default for sanctions status and for operational or throughput claims. The content was **not** re-verified or rewritten; read it as a dated worked example of the method, not as current fact, and re-verify before reuse.
 **How to use this template:** Replace all `[USER INPUT REQUIRED]` fields with your actual document content. The skill works from the documents you provide. Do not leave fields blank and ask for a live analysis — the skill does not retrieve live documents; you supply them.
 
 ---

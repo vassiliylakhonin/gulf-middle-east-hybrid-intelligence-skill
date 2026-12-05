@@ -5,6 +5,7 @@
 **Audience:** Commodity trader sanctions compliance and trade-finance team.
 **Time horizon:** 12 months, with structural overlay.
 **Evidence mode:** `live-source-backed`.
+**Freshness status, checked 2026-12-05: past its source-guide horizons.** The sources behind this example were retrieved in May 2026 or earlier, more than 6 months ago, which is stale by default for sanctions status and for operational or throughput claims. The content was **not** re-verified or rewritten; read it as a dated worked example of the method, not as current fact, and re-verify before reuse.
 **Primary sources retrieved:** See Source table below.
 **Retrieval note:** Regulatory framework sources (E.O. texts, OFAC program page) are stable; entity-level SDN list state must be re-verified at each transaction. SDN list checked as of the retrieval date in the Source table; any entity-level claim not appearing in the SDN list row must be independently verified before operational use.
 

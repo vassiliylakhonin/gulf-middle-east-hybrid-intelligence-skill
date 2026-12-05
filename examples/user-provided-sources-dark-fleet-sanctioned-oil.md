@@ -2,6 +2,8 @@
 
 > **Evidence mode: `user-provided sources`.**
 >
+> **Freshness status, checked 2026-12-05: past its source-guide horizons.** The sources behind this example were retrieved in May 2026 or earlier, more than 6 months ago, which is stale by default for sanctions status and for operational or throughput claims. The content was **not** re-verified or rewritten; read it as a dated worked example of the method, not as current fact, and re-verify before reuse.
+>
 > **Skeleton-packet retrieval date (mandate-page URLs only): 2026-05-15.** Each U-tagged source below is a canonical regulator, IFI, or operational mandate page; the URLs were checked for accessibility on 2026-05-15 but no point-in-time content was extracted. The user is expected to perform their own retrieval of point-in-time content (current OFAC vessel designations, current EU/UK/Swiss listings, current price-cap attestation guidance, current OFAC maritime advisories) at the point of decision; those retrievals become the binding evidence.
 >
 > **This memo is delivered as a skeleton-packet structural framing.** The user (a refining company's commercial / compliance / trade-finance team, or an oil trader's risk and financing leadership) supplies the binding operational facts. The memo's structural analysis composes with whatever the user retrieves — it does **not** state current OFAC vessel designations, IMO numbers, AIS observations, price-cap attestation status, or named counterparties on its own authority.
