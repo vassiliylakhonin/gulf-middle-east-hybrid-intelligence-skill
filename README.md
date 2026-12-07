@@ -1,27 +1,17 @@
 # Gulf + Middle East Intelligence Skill
 
-**Analyze Gulf and Middle East exposure through banking, energy flows, and maritime chokepoints.**
+**Draft decision memos on Gulf and Middle East banking, energy flows, and maritime disruption.**
+
+[**Try the skill**](#start-with-the-skill) · [**Read a GCC banking memo**](examples/live-source-backed-gcc-correspondent-banking.md) · [**Compare shipping scenarios**](examples/hormuz-shipping-disruption.md)
+
+Give the agent a decision, an audience, and a time horizon. The skill asks it to explain how a regional development affects the decision, distinguish documented facts from assumptions, and list the evidence that would change the recommendation.
+
+> **Worked example: GCC correspondent banking.** A delayed payment is a signal, not a diagnosis. The [dated memo](examples/live-source-backed-gcc-correspondent-banking.md) separates a possible processing incident, missing documents, and a change in the bank’s controls. It shows which records would distinguish those explanations rather than treating the delay as evidence of any one cause.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)](STATUS.md)
 
-A regional specialist skill for AI agents: Iran sanctions exposure, GCC banking and sovereign wealth, energy, and maritime chokepoint risk. Mechanism first, evidence-aware.
-
-Give it a decision in this region, a vessel voyage, a counterparty, a co-investment, and it asks for a memo that separates:
-
-- what is known, with sources and dates
-- what is assumed
-- what is unknown or unresolved
-- how the risk transmits (mechanism, not headline)
-- what would change the decision
-
-These are requested output properties. Inspect the actual memo and its sources; loading a skill does not guarantee analytical quality.
-
-## See the problem it catches
-
-A vessel transits the Strait of Hormuz. A generic memo says "geopolitical risk". This skill asks the questions that change the decision: is it a dark-fleet or ship-to-ship transfer pattern? Is the owner on the OFAC SDN list? What happens to the route, the premium, and the exposure if Hormuz closes?
-
-The worked example [Hormuz shipping disruption](examples/hormuz-shipping-disruption.md) frames war-risk exposure for a shipping insurer as a risk corridor, not a point estimate. It is an illustrative packet: recheck current primary sources before reuse. [Dark-fleet and sanctioned oil](examples/user-provided-sources-dark-fleet-sanctioned-oil.md) shows the same discipline on user-supplied sources.
+[Worked examples](examples/README.md) · [Source guide](docs/source-guide.md) · [Evaluation status](STATUS.md)
 
 This is a reasoning skill and a structured decision framework, not a live intelligence feed. The included experimental MCP server implements two deterministic tools over caller-supplied figures (`estimate_chokepoint_bypass` and `compare_entity_records`, each input carrying a caller-stated source); its three screening tools still return `not_implemented`. It does not retrieve live intelligence, screen counterparties, or issue clearances.
 
