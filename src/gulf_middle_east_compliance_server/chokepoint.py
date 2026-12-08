@@ -16,7 +16,7 @@ import json
 import math
 from typing import Any
 
-from pydantic import BaseModel, Field, FiniteFloat, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, StrictInt, field_validator, model_validator
 
 HOURS_PER_DAY = 24
 
@@ -53,13 +53,20 @@ ARITHMETIC_ASSUMPTIONS = [
     "enters them as other cost lines.",
     "Deltas against the baseline pair the route's low with the baseline's "
     "high (and the reverse), so they show the widest difference the inputs "
-    "allow. Overlapping ranges mean the inputs do not separate the routes.",
+    "allow. Overlap is evaluated before one-decimal display rounding; "
+    "displayed endpoints can coincide even when the underlying ranges are separate.",
     "The tool does not rank routes, recommend one, or say a route is "
     "available, safe, lawful or sanctions-compliant.",
 ]
 
 
-class Figure(BaseModel):
+class ScenarioInput(BaseModel):
+    """Reject unknown fields rather than silently dropping supplied inputs."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class Figure(ScenarioInput):
     """One caller-supplied quantity as a low/high range with its source."""
 
     low: FiniteFloat
@@ -91,12 +98,12 @@ class Figure(BaseModel):
         return {"low": self.low, "high": self.high, "unit": self.unit, "source": self.source}
 
 
-class WarRisk(BaseModel):
+class WarRisk(ScenarioInput):
     """Caller-supplied war-risk premium, insured value and transit count."""
 
     premium_percent_of_insured_value: Figure
     insured_value: Figure
-    transits: int = Field(ge=0)
+    transits: StrictInt = Field(ge=0)
 
     @model_validator(mode="after")
     def _percent_is_a_percentage(self) -> "WarRisk":
@@ -105,14 +112,14 @@ class WarRisk(BaseModel):
         return self
 
 
-class CostLine(BaseModel):
+class CostLine(ScenarioInput):
     """A flat per-voyage cost the caller wants included, with its source."""
 
     name: str = Field(min_length=1)
     amount: Figure
 
 
-class Route(BaseModel):
+class Route(ScenarioInput):
     """One route option with the caller's distance, speed, fuel and cost figures."""
 
     name: str = Field(min_length=1)
@@ -133,7 +140,7 @@ class Route(BaseModel):
         return self
 
 
-class ChokepointScenario(BaseModel):
+class ChokepointScenario(ScenarioInput):
     """The caller's route comparison: a currency, routes and an optional baseline."""
 
     name: str = ""
@@ -180,14 +187,24 @@ class ChokepointScenario(BaseModel):
         return self
 
 
-def _round(value: float) -> float:
-    if not math.isfinite(value):
-        raise ValueError("calculation exceeded the finite numeric range")
-    return round(value, 1)
-
-
 def _range(low: float, high: float) -> dict[str, float]:
-    return {"low": _round(low), "high": _round(high)}
+    if not math.isfinite(low) or not math.isfinite(high):
+        raise ValueError("calculation exceeded the finite numeric range")
+    return {"low": low, "high": high}
+
+
+def _display_range(bounds: dict[str, float]) -> dict[str, float]:
+    return {key: round(value, 1) for key, value in bounds.items()}
+
+
+def _display_route(result: dict[str, Any]) -> dict[str, Any]:
+    return {
+        **result,
+        "sea_days": _display_range(result["sea_days"]),
+        "elapsed_days": _display_range(result["elapsed_days"]),
+        "fuel_tonnes": _display_range(result["fuel_tonnes"]),
+        "cost": {key: _display_range(bounds) for key, bounds in result["cost"].items()},
+    }
 
 
 def _route_result(route: Route) -> dict[str, Any]:
@@ -270,8 +287,7 @@ def _delta(route: dict[str, Any], base: dict[str, Any], path: tuple[str, ...]) -
     low = mine["low"] - theirs["high"]
     high = mine["high"] - theirs["low"]
     return {
-        "low": _round(low),
-        "high": _round(high),
+        **_display_range(_range(low, high)),
         "ranges_overlap": mine["low"] <= theirs["high"] and theirs["low"] <= mine["high"],
     }
 
@@ -301,7 +317,7 @@ def estimate_bypass(scenario: ChokepointScenario) -> dict[str, Any]:
         "result_is_not_a_finding": True,
         "human_review_required": True,
         "scenario": {"name": scenario.name, "currency": scenario.currency},
-        "routes": results,
+        "routes": [_display_route(result) for result in results],
         "comparison_to_baseline": comparison,
         "arithmetic_assumptions": ARITHMETIC_ASSUMPTIONS,
         "detail": (
