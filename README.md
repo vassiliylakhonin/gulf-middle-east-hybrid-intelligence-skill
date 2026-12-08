@@ -31,7 +31,7 @@ One root contract, two runtime overlays. The short file under `skills/gulf-middl
 - **Think (regional):** this repo, Gulf + Middle East. Maritime chokepoints, Iran/GCC mechanisms, energy and banking exposure.
 - **Think (regional):** [Central Asia + Caspian](https://github.com/vassiliylakhonin/central-asia-caspian-hybrid-intelligence-skill), the land-corridor sibling.
 - **Check:** [Agenda Intelligence MD](https://github.com/vassiliylakhonin/agenda-intelligence-md), deterministic checks on the memo's claim/source packet.
-- **Authorize:** [Vizier](https://github.com/vassiliylakhonin/vizier), allows or blocks the action.
+- **Authorize:** [Vizier](https://github.com/vassiliylakhonin/vizier), checks proposed actions against signed permissions and policies. A consuming integration must enforce the result.
 
 AI drafts. Humans decide.
 

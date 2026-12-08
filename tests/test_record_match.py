@@ -46,6 +46,26 @@ class OverlapTests(unittest.TestCase):
         self.assertTrue(out["result_is_not_a_finding"])
         self.assertTrue(out["human_review_required"])
 
+    def test_website_non_host_text_is_preserved(self):
+        for a, b in [
+            ("https://example.test/Accounts/Report", "https://example.test/accounts/report"),
+            ("https://example.test/report?Key=A", "https://example.test/report?Key=a"),
+            ("https://example.test/report#Section", "https://example.test/report#section"),
+            ("https://example.test/report/", "https://example.test/report"),
+        ]:
+            with self.subTest(a=a, b=b):
+                out = run(rec("a", websites=[a]), rec("b", websites=[b]))
+                self.assertEqual(out["fields"][0]["exact_matches"], [])
+                self.assertEqual(out["summary"]["exact_match_count"], 0)
+
+    def test_website_host_aliases_keep_exact_tail(self):
+        out = run(
+            rec("a", websites=["HTTPS://WWW.EXAMPLE.test/Accounts?x=A/B"]),
+            rec("b", websites=["example.test/Accounts?x=A/B"]),
+        )
+        match = out["fields"][0]["exact_matches"][0]
+        self.assertEqual(match["normalised"], "example.test/Accounts?x=A/B")
+
     def test_exact_match_metadata_survives_caller_labels(self):
         out = run(
             rec("normalised", names=["EXAMPLE COMPANY"]),

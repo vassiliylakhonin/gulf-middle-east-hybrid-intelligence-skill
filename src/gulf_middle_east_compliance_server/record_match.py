@@ -44,7 +44,7 @@ FIELD_NOTES = {
     "addresses": "Shared addresses are common (virtual offices, free-zone and registered-agent addresses); a match is weak on its own.",
     "phones": "Compared as digits only after removing punctuation; shared switchboards and agent numbers occur.",
     "emails": "Compared case-insensitively; shared agent or generic mailboxes occur.",
-    "websites": "Compared without scheme, www and trailing slash; shared hosting or parent-brand sites occur.",
+    "websites": "Scheme and leading www are ignored, host case is ignored, and a bare root slash is optional. Other path, query and fragment text is compared exactly; shared sites are possible.",
     "directors": "Common personal names produce coincidental matches; name-only matching does not identify a person.",
     "shareholders": "Nominee and corporate shareholders are shared across many unrelated entities.",
     "signatories": "Professional signatories act for many entities.",
@@ -53,7 +53,7 @@ FIELD_NOTES = {
 }
 
 ASSUMPTIONS = [
-    "Values are normalised (Unicode NFKD, case-folded, punctuation turned into spaces, whitespace collapsed; phones reduced to digits; websites stripped of scheme, www and trailing slash) and then compared for exact equality.",
+    "Values are normalised (Unicode NFKD, case-folded, punctuation turned into spaces, whitespace collapsed; phones reduced to digits; websites use case-insensitive hosts and preserve path, query and fragment text) and then compared for exact equality.",
     "No transliteration, spelling-variant, abbreviation or fuzzy matching is applied unless the caller supplies near_match_token_overlap, in which case values that are not exact matches but share at least that fraction of their tokens (Jaccard) are listed separately as near matches.",
     "Cross-field matches (for example a director of one record who is the registered agent of the other) are compared only among directors, shareholders, signatories and registered agents.",
     "A field with no values on either side is not compared; absence of data is not absence of a link.",
@@ -73,10 +73,20 @@ def _clean_phone(value: str) -> str:
 
 
 def _clean_web(value: str) -> str:
-    text = value.strip().casefold()
-    text = re.sub(r"^[a-z][a-z0-9+.-]*://", "", text)
-    text = re.sub(r"^www\.", "", text)
-    return text.rstrip("/")
+    text = re.sub(r"^(?:[a-z][a-z0-9+.-]*:)?//", "", value.strip(), flags=re.IGNORECASE)
+    match = re.fullmatch(r"([^/?#]+)(.*)", text)
+    if not match:
+        return ""
+    authority, suffix = match.groups()
+    credentials, at, host = authority.rpartition("@")
+    if not host:
+        return ""
+    host = re.sub(r"^www\.", "", host.casefold())
+    # Bare host and root URL are equivalent for this field comparison. A
+    # slash anywhere else, including in query/fragment text, is preserved.
+    if suffix == "/" or suffix.startswith(("/?", "/#")):
+        suffix = suffix[1:]
+    return credentials + at + host + suffix
 
 
 def _normalise(field: str, value: str) -> str:

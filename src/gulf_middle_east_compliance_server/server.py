@@ -97,7 +97,8 @@ def compare_entity_records(record_a: dict, record_b: dict, near_match_token_over
     optional ``as_of``) plus any of the lists ``names``, ``addresses``,
     ``phones``, ``emails``, ``websites``, ``directors``, ``shareholders``,
     ``signatories``, ``registered_agents`` and ``registration_numbers``. Values
-    are normalised and compared for exact equality; near matches by token
+    are normalised and compared for exact equality. Website host names are
+    case-insensitive; paths, query strings and fragments retain case. Near matches by token
     overlap are listed only if the caller passes ``near_match_token_overlap``
     (0 to 1). Match rows expose fixed ``record_a`` and ``record_b`` fields.
     Non-conflicting caller-label aliases are retained. The result is a
