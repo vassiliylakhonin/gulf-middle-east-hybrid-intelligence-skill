@@ -82,7 +82,10 @@ def estimate_chokepoint_bypass(scenario: dict) -> str:
     Use finite numbers in the units named by the fields and the scenario
     currency. Unknown keys, booleans, numeric strings, explicit incompatible
     units and missing sources are rejected. Overlap and deltas are computed
-    before display rounding. The tool holds no tariff, premium, fuel,
+    before display rounding. For a caller-defined time threshold use
+    ``routes[].elapsed_days_unrounded`` (days), not the one-decimal display
+    ``elapsed_days``. These are still floating-point, input-driven estimates.
+    The tool holds no tariff, premium, fuel,
     distance or chokepoint-status data, does not rank or recommend routes,
     and returns low/high ranges and deltas against the baseline. The result
     is arithmetic on the caller's inputs, not a finding about any route.
