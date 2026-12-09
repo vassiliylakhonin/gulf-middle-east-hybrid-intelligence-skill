@@ -5,8 +5,8 @@
 **Audience:** Marine war-risk underwriter, hull war reinsurer, industrial charterer's logistics / risk lead, or shipping legal team.
 **Time horizon:** 6–12 months, with structural overlay.
 **Evidence mode:** `live-source-backed`. This example also demonstrates the canonical Axis A / Axis B provenance-tag system from AGENTS.md (`[primary]` / `[secondary]` / `[analyst-judgment]` on Axis A; `[verify]` / `[stale-risk: YYYY-MM]` on Axis B).
-**Freshness status, checked 2026-12-05: past its source-guide horizons.** The sources behind this example were retrieved in May 2026 or earlier, more than 6 months ago, which is stale by default for sanctions status and for operational or throughput claims. The content was **not** re-verified or rewritten; read it as a dated worked example of the method, not as current fact, and re-verify before reuse.
-**Primary sources retrieved:** See Source table below. Combined Maritime Forces and IMO were retrieved live on 2026-05-15. The current Lloyd's Market Association Joint War Committee page, its listed-areas page, and the IEA June 2026 OMR were retrieved during the 2026-07-11 source refresh. UKMTO still returned HTTP 403 and remains `[verify]` for the reader.
+**Freshness status, checked 2026-12-05: past its source-guide horizons.** Most sources behind this example were retrieved in May or July 2026 and are past the stated horizons for operational or market claims. Only the JWC publication and its description of notification and rating were rechecked on 2026-12-08. Read the remainder as a dated worked example, not as current fact, and re-verify before reuse.
+**Primary sources retrieved:** See Source table below. Combined Maritime Forces and IMO were retrieved live on 2026-05-15. The IEA June 2026 OMR was retrieved on 2026-07-11. The LMA listed-areas page and the dated JWC circular JWLA-035 were checked on 2026-12-08. UKMTO still returned HTTP 403 and remains `[verify]` for the reader.
 **Retrieval note:** Multinational naval task-force structure and IMO regulatory role are stable. Specific UKMTO advisories, JWC listed-area designations, premium levels, and incident counts are time-sensitive and must be re-verified against the relevant primary source before operational use. This memo deliberately does not state attack counts, named vessels, IMO numbers, premium percentages, or specific dated incidents — those belong in a sourced advisory, not in a structural decision-support brief.
 
 ---
@@ -17,7 +17,7 @@ For a marine war-risk underwriter or industrial charterer, Bab-el-Mandeb / Red S
 
 ## Scope and evidence mode
 
-`live-source-backed`. Combined Maritime Forces and IMO primary pages were retrieved live on 2026-05-15; LMA JWC and IEA OMR sources were refreshed on 2026-07-11 (see Source table). UKMTO could not be retrieved and is cited `[verify]`. Mechanism analysis is structural (`Judgment`). No vessel-level claims, no premium-level claims, no incident-count claims are made — those require live primary retrieval that this memo does not perform.
+`live-source-backed`. Combined Maritime Forces and IMO primary pages were retrieved live on 2026-05-15; the IEA OMR was refreshed on 2026-07-11, and the LMA publication and JWLA-035 were checked on 2026-12-08 (see Source table). UKMTO could not be retrieved and is cited `[verify]`. Mechanism analysis is structural (`Judgment`). No vessel-level claims, no premium-level claims, no incident-count claims are made — those require live primary retrieval that this memo does not perform.
 
 ## Primary sources
 
@@ -26,11 +26,12 @@ For a marine war-risk underwriter or industrial charterer, Bab-el-Mandeb / Red S
 | Combined Maritime Forces — CTF 153 Red Sea Maritime Security; 47-nation naval partnership; Joint Maritime Information Center | https://combinedmaritimeforces.com/ | Multinational operational | ✅ Retrieved 2026-05-15 | 3 months for posture; immediately for any specific advisory claim |
 | International Maritime Organization (IMO) — UN specialized agency for shipping safety, security, and pollution prevention; 176 member states; 50 conventions | https://www.imo.org/ | UN regulatory | ✅ Retrieved 2026-05-15 | 6 months for structural framework; check IMO Maritime Safety Committee outputs for recent resolutions |
 | UKMTO (UK Maritime Trade Operations) — issues maritime security advisories and incident reports for the Indian Ocean / Red Sea / Gulf of Aden region | https://www.ukmto.org/indian-ocean | Government advisory | ❌ Retrieval failed (HTTP 403) — `[verify]` | 1 month for operational claims; immediately at point of transit decision |
-| Lloyd's Market Association Joint War Committee — current listed areas and war-risk context | https://lmalloyds.com/specialist-areas/underwriting/listed-areas/ | Market designation | ✅ Retrieved 2026-07-11; current page links JWLA-033 (2026-03-03) | 1 month; JWC updates are non-fixed schedule |
+| Lloyd's Market Association — Listed areas; separates notification from negotiated rating | [LMA Listed areas](https://lmalloyds.com/specialist-areas/underwriting/listed-areas/) | Market background | ✅ Checked 2026-12-08; page links JWLA-035 | 1 month; recheck at point of decision |
+| Joint War Committee circular JWLA-035, 16 September 2026 — p. 1 for contract applicability; later pages for the dated list | [JWLA-035 (PDF)](https://lmalloyds.com/wp-content/uploads/2026/09/JWLA-035-Black-Sea.pdf) | Dated market circular | ✅ Checked 2026-12-08; not a policy, quote or live notice for a voyage | Recheck the latest edition and the actual policy at point of decision |
 | IEA Oil Market Report — June 2026 | https://www.iea.org/reports/oil-market-report-june-2026 | Energy market | ✅ Retrieved 2026-07-11 | 1 month for current market context |
 | BIMCO — industry shipping association; standard clauses (war-risk, CONWARTIME, VOYWAR), guidance | https://www.bimco.org/ | Industry | Not attempted live — `[verify]` | 6 months for clause framework; immediately for current guidance circulars |
 
-**Retrieval dates for live-retrieved URLs:** 2026-05-15 for CMF/IMO; 2026-07-11 for LMA JWC and the IEA June 2026 OMR. UKMTO advisories, current JWC changes, current IEA figures, and BIMCO circulars must still be independently verified before operational use.
+**Retrieval dates for live-retrieved URLs:** 2026-05-15 for CMF/IMO; 2026-07-11 for the IEA June 2026 OMR; 2026-12-08 for the LMA page and JWLA-035. UKMTO advisories, current JWC changes, current IEA figures, and BIMCO circulars must still be independently verified before operational use.
 
 ## Primary driver
 
@@ -49,13 +50,13 @@ Bab-el-Mandeb is the southern entrance to the Red Sea, connecting the Indian Oce
 
 1. **Houthi attack posture.** The Yemen-based Houthi movement has, since late 2023, used drones, ballistic missiles, and surface vessels to attack commercial shipping in the Red Sea and Gulf of Aden corridor. Targeting has explicitly cited the Israel-Gaza conflict as the political pretext. `[analyst-judgment]` Posture has varied over time with the broader Israel-aligned / Iran-aligned conflict file — pauses and resumptions have occurred. Specific incident counts, target patterns, and dates of any specific attack are `[verify]` against UKMTO and credible reporting.
 2. **Multinational naval-task-force coverage.** Two distinct multinational efforts have been publicly disclosed: **Operation Prosperity Guardian** (US-led, announced December 2023) and **CTF 153 — Red Sea Maritime Security**, operating under Combined Maritime Forces (CMF). CMF is a 47-nation naval partnership; CTF 153 is one of five primary task forces under CMF, with command rotating among member nations. **Retrieved 2026-05-15.** Current force composition, ship presence, and rules of engagement are `[verify]` — these change with operational rotations.
-3. **Lloyd's Joint War Committee listed-areas designation.** The JWC publishes a list of areas requiring hull-war notification under standard London market war-risk clauses. Inclusion of the Red Sea / Gulf of Aden / specific approaches as listed areas triggers additional premium and notification requirements in standard contracts. `[verify]` — JWC updates the list periodically and the current perimeter and conditions require live retrieval from Lloyd's.
+3. **Lloyd's Joint War Committee listed-areas designation.** The JWC designates areas of elevated war-related risk. The LMA describes notice to underwriters for listed areas, but the circular says application to an individual contract is negotiated. The JWC does not set rates. A listing is therefore a prompt to check the voyage, policy wording and notice terms, not evidence of an automatic surcharge. `[verify]` the applicable edition and actual policy.
 
 ### Transmission channel to pricing and decisions
 
 For an underwriter or charterer, exposure transmits through:
 
-- **War-risk premium.** Routes through JWC-listed areas attract additional war-risk premium under standard hull-war clauses. The premium level is market-determined and not stated here — `[verify]` against the current market.
+- **War-risk premium.** An insurer may quote an additional premium or different terms if the applicable policy and voyage warrant it. Use the insurer or broker quote, rather than inferring a premium from the JWC listing. `[verify]` before reuse.
 - **CONWARTIME / VOYWAR clause triggers.** Time-charter (CONWARTIME) and voyage-charter (VOYWAR) clauses allow the master / owner to refuse or deviate from voyages into areas of war-like risk. `[verify]` the current BIMCO clause language and case-law interpretation.
 - **Deviation rights and cargo coverage interplay.** Deviation to Cape of Good Hope routing affects voyage performance, demurrage, and cargo coverage — coverage of consequential cargo loss, delay, and contractual penalty exposure requires policy-level review, not structural reasoning.
 - **Operational risk mitigations.** Convoy participation (when offered), AIS protocols, hardening (citadels, advisory transit guidance) are operational, not pricing-level, controls. Their effectiveness is `[analyst-judgment]` and varies by vessel and voyage.
@@ -107,7 +108,7 @@ Concentrated exposures for a typical underwriter or charterer: **(1)** pricing b
 
 **Marine war-risk underwriter:**
 - Price across duration regime, not against incident snapshots. The risk question is "what is the distribution of monthly listed-area severity over the next 6–12 months," not "what happened last week."
-- Re-validate JWC listed-area perimeter and any conditions on premium adjustment cycles. Listed-area changes propagate into standard clauses and require immediate underwriting response.
+- Re-validate JWC listed-area perimeter and any conditions on premium adjustment cycles. Check whether an edition change affects the actual policy or voyage; do not assume it changes coverage, rates, or obligations automatically.
 - Reinsurance treaty alignment: confirm that primary, treaty, and retrocession capacity all respond to the listed-area framework consistently.
 - Maintain awareness of the distinction between war-risk and sanctions exposure. Coverage decline on war-risk grounds does not address sanctions exposure, and vice versa.
 
@@ -140,7 +141,7 @@ Concentrated exposures for a typical underwriter or charterer: **(1)** pricing b
 | Unknown | Impact | Provenance |
 |---|---|---|
 | Current UKMTO advisory state and recent incident pattern | Time-sensitive. Requires live UKMTO retrieval not performed in this session. | `[analyst-judgment]` |
-| Current JWC listed-areas perimeter and any recent conditions | Time-sensitive. Requires live Lloyd's retrieval not performed in this session. | `[analyst-judgment]` |
+| Current JWC listed-areas perimeter and any recent conditions | Time-sensitive. JWLA-035 is a dated reference; verify the latest applicable circular, voyage and policy at point of decision. | `[analyst-judgment]` |
 | Current Operation Prosperity Guardian / national mission force levels | Time-sensitive. Public announcements vary by participating nation. | `[analyst-judgment]` |
 | Trajectory of Israel-Gaza file and direct effect on Houthi targeting | Structural uncertainty. High impact on route-risk distribution. | `[analyst-judgment]` |
 | US-Iran negotiation file effect on Iran-aligned proxy posture | Structural uncertainty. Indirect but material. | `[analyst-judgment]` |
@@ -150,7 +151,7 @@ Concentrated exposures for a typical underwriter or charterer: **(1)** pricing b
 
 **Overall confidence: Moderate.**
 
-- **High confidence (structural, retrieved or stably-known):** Geographic chokepoint role of Bab-el-Mandeb; CMF / CTF 153 multinational naval-task-force structure (retrieved 2026-05-15); IMO regulatory framework role (retrieved 2026-05-15); JWC listed-areas framework (refreshed 2026-07-11); distinction between war-risk and sanctions exposures.
+- **High confidence (structural, retrieved or stably-known):** Geographic chokepoint role of Bab-el-Mandeb; CMF / CTF 153 multinational naval-task-force structure (retrieved 2026-05-15); IMO regulatory framework role (retrieved 2026-05-15); JWC listing-versus-rating distinction (checked 2026-12-08); distinction between war-risk and sanctions exposures.
 - **Moderate confidence (Judgment based on documented public record):** Houthi attack campaign as documented public history; Iran-aligned-proxy logic; underwriter and charterer decision channels.
 - **Low confidence (time-sensitive without live retrieval):** Current advisory state, current listed-areas perimeter, current force posture, current premium levels, current OFAC Houthi designations.
 
@@ -168,7 +169,7 @@ This memo's confidence ceiling is moderate because the time-sensitive variables 
 | IEA OMR or other primary trade-flow source reports sustained recovery of Suez transit volumes | Confirms commercial normalization signal; underwriting may follow | `[analyst-judgment]` |
 
 
-This is a `live-source-backed` decision-support brief, not war-risk underwriting advice, vessel screening, maritime due diligence, sanctions screening, AML transaction monitoring, or legal advice. Combined Maritime Forces and IMO primary pages were retrieved on 2026-05-15; LMA JWC and IEA sources were refreshed on 2026-07-11; UKMTO remained inaccessible and is cited `[verify]`. No specific incident counts, vessel names, IMO numbers, premium percentages, or dated advisories are stated in this brief — those belong in a sourced advisory with live retrieval. Operational decisions require:
+This is a `live-source-backed` decision-support brief, not war-risk underwriting advice, vessel screening, maritime due diligence, sanctions screening, AML transaction monitoring, or legal advice. Combined Maritime Forces and IMO primary pages were retrieved on 2026-05-15; the IEA source was refreshed on 2026-07-11 and only the JWC points noted above were checked on 2026-12-08; UKMTO remained inaccessible and is cited `[verify]`. No specific incident counts, vessel names, IMO numbers, premium percentages, or dated advisories are stated in this brief — those belong in a sourced advisory with live retrieval. Operational decisions require:
 
 - current UKMTO advisories (https://www.ukmto.org/indian-ocean);
 - current Lloyd's Joint War Committee listed areas;

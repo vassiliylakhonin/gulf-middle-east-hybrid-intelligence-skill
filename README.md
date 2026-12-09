@@ -15,7 +15,7 @@ Give the agent a decision, an audience, and a time horizon. The skill asks it to
 
 This is a reasoning skill and a structured decision framework, not a live intelligence feed. The included experimental MCP server implements two deterministic tools over caller-supplied figures (`estimate_chokepoint_bypass` and `compare_entity_records`, each input carrying a caller-stated source); its three screening tools still return `not_implemented`. It does not retrieve live intelligence, screen counterparties, or issue clearances.
 
-For MCP calculations, use the units named by the input fields and the scenario currency. Optional `unit` labels are checked against those units. Record comparisons expose fixed `record_a` and `record_b` fields in match rows. Existing caller-label aliases are included when they do not collide with a fixed field.
+For MCP calculations, use the units named by the input fields and the scenario currency. Optional `unit` labels are checked against those units. The route estimator requires JSON numbers (not booleans or numeric strings) and rejects unknown keys. Baseline differences and overlap are computed before display rounding. Record comparisons expose fixed `record_a` and `record_b` fields in match rows. Existing caller-label aliases are included when they do not collide with a fixed field.
 
 ## How to use it
 

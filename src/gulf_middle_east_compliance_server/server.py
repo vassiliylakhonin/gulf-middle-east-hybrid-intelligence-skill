@@ -80,8 +80,9 @@ def estimate_chokepoint_bypass(scenario: dict) -> str:
     other_costs), plus an optional ``baseline_route`` name. Every figure is
     ``{"low": ..., "high": ..., "source": ...}``, with optional ``unit``.
     Use finite numbers in the units named by the fields and the scenario
-    currency. An explicit incompatible unit or missing source is rejected.
-    The tool holds no tariff, premium, fuel,
+    currency. Unknown keys, booleans, numeric strings, explicit incompatible
+    units and missing sources are rejected. Overlap and deltas are computed
+    before display rounding. The tool holds no tariff, premium, fuel,
     distance or chokepoint-status data, does not rank or recommend routes,
     and returns low/high ranges and deltas against the baseline. The result
     is arithmetic on the caller's inputs, not a finding about any route.

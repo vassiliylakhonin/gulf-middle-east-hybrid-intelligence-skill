@@ -119,6 +119,23 @@ class ArithmeticTests(unittest.TestCase):
         same = run({"currency": "USD", "routes": [a, dict(a, name="copy")], "baseline_route": "hormuz"})
         self.assertTrue(same["comparison_to_baseline"]["routes"][0]["total_cost_delta"]["ranges_overlap"])
 
+    def test_comparison_uses_unrounded_ranges(self):
+        base = route("base", distance_nm=fig(240, 240), speed_knots=fig(10, 10))
+        nearby = route("nearby", distance_nm=fig(241, 241), speed_knots=fig(10, 10))
+        out = run({"currency": "USD", "routes": [base, nearby], "baseline_route": "base"})
+        self.assertEqual(out["routes"][0]["elapsed_days"], out["routes"][1]["elapsed_days"])
+        delta = out["comparison_to_baseline"]["routes"][0]["elapsed_days_delta"]
+        self.assertEqual(delta, {"low": 0.0, "high": 0.0, "ranges_overlap": False})
+
+        # Compare 251.8 and 252.2 nm: delta endpoints should round to zero
+        # even though absolute displayed values straddle a rounding boundary.
+        base["distance_nm"] = fig(251.8, 251.8)
+        nearby["distance_nm"] = fig(252.2, 252.2)
+        out = run({"currency": "USD", "routes": [base, nearby], "baseline_route": "base"})
+        self.assertNotEqual(out["routes"][0]["elapsed_days"], out["routes"][1]["elapsed_days"])
+        delta = out["comparison_to_baseline"]["routes"][0]["elapsed_days_delta"]
+        self.assertEqual(delta, {"low": 0.0, "high": 0.0, "ranges_overlap": False})
+
     def test_output_never_ranks_or_recommends(self):
         out = run({"currency": "USD", "routes": [route("a"), route("b")], "baseline_route": "a"})
         text = json.dumps(out).lower()
@@ -134,6 +151,36 @@ class RefusalTests(unittest.TestCase):
         self.assertTrue(out["result_is_not_a_finding"])
         self.assertTrue(out["human_review_required"])
         self.assertNotIn("routes", out)
+
+    def test_unknown_fields_are_rejected_at_every_level(self):
+        good_war_risk = {
+            "premium_percent_of_insured_value": fig(1, 1),
+            "insured_value": fig(100, 100),
+            "transits": 1,
+        }
+        valid = {"currency": "USD", "routes": [route()]}
+        self.assert_invalid({**valid, "baseline": "direct"})
+        for overrides in (
+            {"waiting_day": fig(3, 3)},
+            {"distance_nm": {**fig(10, 10), "units": "km"}},
+            {"war_risk": {**good_war_risk, "transit": 1}},
+            {"other_costs": [{"name": "fee", "amount": fig(10, 10), "cur": "EUR"}]},
+        ):
+            with self.subTest(overrides=overrides):
+                self.assert_invalid({"currency": "USD", "routes": [route(**overrides)]})
+
+    def test_booleans_and_numeric_strings_are_not_numbers(self):
+        for invalid in (True, False, "1"):
+            with self.subTest(invalid=invalid):
+                self.assert_invalid({"currency": "USD", "routes": [route(distance_nm=fig(invalid, invalid))]})
+                self.assert_invalid({
+                    "currency": "USD",
+                    "routes": [route(war_risk={
+                        "premium_percent_of_insured_value": fig(1, 1),
+                        "insured_value": fig(10, 10),
+                        "transits": invalid,
+                    })],
+                })
 
     def test_missing_or_blank_source_is_rejected(self):
         self.assert_invalid({"currency": "USD", "routes": [route(distance_nm={"low": 1, "high": 2})]})
