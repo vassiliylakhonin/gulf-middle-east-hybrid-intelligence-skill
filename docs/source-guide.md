@@ -120,3 +120,29 @@ Operational decisions require live source verification regardless of these horiz
 | Central bank policy rates and dollar-auction parameters | Within 30 days; faster around policy meetings. |
 
 If a claim from a source older than the horizon is reused, label it explicitly: `last verified [date]; re-verification required for operational use`.
+
+## Reviewed publication claims
+
+The Red Sea example records reviewed wording and short primary evidence in
+[its publication review record](../examples/reviewed-claims/red-sea-war-risk.json).
+`python3 scripts/validate.py` checks only three decision passages: the JWC
+notice, the voyage-specific quote and the delisting trigger. Unrelated
+edits do not trigger a new review.
+
+Before changing one of those passages, compare the proposed wording with
+the primary excerpt and its locator. Consult the latest applicable circular
+and, for a real decision, obtain the policy and actual voyage quote. Update
+the recorded wording, classification (if the guard's declared review scope
+changes), source and date in a PR for human review. CI checks an exact
+wording match. It does not verify factual correctness, re-fetch the source,
+or authenticate the reviewer. Anyone who can edit the passage can edit the
+record; check both diffs in review. Unmarked claims still require ordinary
+fact-checking.
+
+The same check records exact text for the named decision sections, not just
+individual cited passages. An added assertion, a deleted caveat or a new
+heading that splits a decision section holds CI for renewed evidence review.
+Re-check material claims against the actual source or policy before updating
+the recorded SHA-256. Compare the text diff in review; the digest is not a
+signature or a factual verdict. Other sections and documents remain unreviewed
+by this check unless explicitly registered.

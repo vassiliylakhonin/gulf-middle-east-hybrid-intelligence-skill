@@ -1,0 +1,28 @@
+{
+  "memo": "examples/live-source-backed-bab-el-mandeb-red-sea-shipping.md",
+  "source": {
+    "url": "https://lmalloyds.com/specialist-areas/underwriting/listed-areas/",
+    "locator": "Listed areas, opening two paragraphs: notice to underwriters and individual negotiation of rating",
+    "excerpt": "would be required to notify underwriters. […] Rating is a matter for individual negotiation between underwriters and brokers",
+    "checked_on": "2026-12-09"
+  },
+  "claims": {
+    "listing-notice": {
+      "classification": "notice-not-rating",
+      "text": "3. **Lloyd's Joint War Committee listed-areas designation.** The JWC designates areas of elevated war-related risk. The LMA describes notice to underwriters for listed areas, but the circular says application to an individual contract is negotiated. The JWC does not set rates. A listing is therefore a prompt to check the voyage, policy wording and notice terms, not evidence of an automatic surcharge. `[verify]` the applicable edition and actual policy."
+    },
+    "voyage-quote": {
+      "classification": "voyage-specific-quote",
+      "text": "- **War-risk premium.** An insurer may quote an additional premium or different terms if the applicable policy and voyage warrant it. Use the insurer or broker quote, rather than inferring a premium from the JWC listing. `[verify]` before reuse."
+    },
+    "delisting-trigger": {
+      "classification": "conditional-analyst-judgment",
+      "text": "| Lloyd's JWC removes Red Sea / Gulf of Aden from listed areas | Review any change in the terms quoted for the voyage; delisting alone does not establish the rate or amend the contract | `[analyst-judgment]` |"
+    }
+  },
+  "decision_sections_sha256": {
+    "Bottom line": "6970c8df82cf1f52f0e379ce80934f1b57460edffa616612aa055b4e3af32f3d",
+    "Role-based implications": "ac016b53633892b2abb10f11fc609edde0fecdcdf08f3788bededccc4d400f28",
+    "Trigger points and indicators": "ea65a798d295877673adefdc32624994f65358ec086548dc566a9bd4fe874527"
+  }
+}
