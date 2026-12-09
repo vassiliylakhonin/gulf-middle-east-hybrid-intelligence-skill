@@ -202,6 +202,7 @@ def _display_route(result: dict[str, Any]) -> dict[str, Any]:
         **result,
         "sea_days": _display_range(result["sea_days"]),
         "elapsed_days": _display_range(result["elapsed_days"]),
+        "elapsed_days_unrounded": result["elapsed_days"],
         "fuel_tonnes": _display_range(result["fuel_tonnes"]),
         "cost": {key: _display_range(bounds) for key, bounds in result["cost"].items()},
     }

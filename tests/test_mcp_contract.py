@@ -118,6 +118,38 @@ class McpContractTests(unittest.TestCase):
         self.assertEqual(payload["status"], "invalid_input")
         self.assertTrue(payload["human_review_required"])
 
+    def test_chokepoint_elapsed_interval_preserves_a_hard_cap_crossing(self):
+        import anyio
+
+        from gulf_middle_east_compliance_server import server
+
+        def fig(low, high, unit):
+            return {"low": low, "high": high, "unit": unit, "source": "synthetic test"}
+
+        route = {
+            "name": "scenario",
+            "distance_nm": fig(10800, 10800, "nm"),
+            "speed_knots": fig(15, 15, "kn"),
+            "fuel_tonnes_per_sea_day": fig(30, 30, "t/day"),
+            "fuel_price_per_tonne": fig(600, 600, "USD/t"),
+            "waiting_days": fig(0, 6 / (24 * 60), "d"),
+        }
+        result = anyio.run(
+            lambda: server.mcp.call_tool(
+                "estimate_chokepoint_bypass",
+                {"scenario": {"currency": "USD", "routes": [route]}},
+            )
+        )
+        payload = json.loads(result.content[0].text)
+        self.assertEqual(payload["status"], "estimate")
+        output = payload["routes"][0]
+        self.assertEqual(output["elapsed_days"], {"low": 30.0, "high": 30.0})
+        bounds = output["elapsed_days_unrounded"]
+        self.assertEqual(bounds["low"], 30.0)
+        self.assertAlmostEqual(bounds["high"], 30 + 6 / (24 * 60))
+        self.assertGreater(bounds["high"], 30.0)
+        self.assertTrue(payload["human_review_required"])
+
     def test_record_match_tool_reports_overlap_and_rejects_through_the_server(self):
         import anyio
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expose `elapsed_days_unrounded` for comparisons against caller-supplied time
+  thresholds. Leave the rounded `elapsed_days` display unchanged.
 - Reject unknown fields and non-numeric values in chokepoint scenarios. Compute
   baseline deltas and overlap before rounding the displayed values.
 - Correct the Red Sea memo: JWC listing is not an automatic premium trigger.

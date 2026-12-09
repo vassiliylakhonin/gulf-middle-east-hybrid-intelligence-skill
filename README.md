@@ -17,6 +17,11 @@ This is a reasoning skill and a structured decision framework, not a live intell
 
 For MCP calculations, use the units named by the input fields and the scenario currency. Optional `unit` labels are checked against those units. The route estimator requires JSON numbers (not booleans or numeric strings) and rejects unknown keys. Baseline differences and overlap are computed before display rounding. Record comparisons expose fixed `record_a` and `record_b` fields in match rows. Existing caller-label aliases are included when they do not collide with a fixed field.
 
+A route result includes `elapsed_days` (rounded to one decimal for display) and
+`elapsed_days_unrounded` (the low/high interval in days before display rounding).
+Use the latter for caller-defined elapsed-time comparisons and keep the input
+uncertainty: the extra digits are not evidence of a more precise journey time.
+
 ## How to use it
 
 1. Load the root [SKILL.md](SKILL.md), the complete runtime-neutral contract.
