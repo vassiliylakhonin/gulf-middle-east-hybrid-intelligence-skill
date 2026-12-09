@@ -678,6 +678,65 @@ def check_taxonomy():
         err("README.md taxonomy block is stale. Run: python3 scripts/render-readme.py")
 
 
+REVIEWED_MEMO = "examples/live-source-backed-bab-el-mandeb-red-sea-shipping.md"
+REVIEW_RECORD = "examples/reviewed-claims/red-sea-war-risk.json"
+REVIEWED_CLAIMS = {
+    "listing-notice": ("3. **Lloyd's Joint War Committee listed-areas designation.**", "notice-not-rating"),
+    "voyage-quote": ("- **War-risk premium.**", "voyage-specific-quote"),
+    "delisting-trigger": ("| Lloyd's JWC removes Red Sea / Gulf of Aden from listed areas |", "conditional-analyst-judgment"),
+}
+
+
+def reviewed_claim_errors(memo, record):
+    """Match the reviewed text; never infer whether a source entails a claim."""
+    if not isinstance(record, dict) or record.get("memo") != REVIEWED_MEMO:
+        return ["review record must name the protected memo"]
+    source = record.get("source")
+    if not isinstance(source, dict) or any(
+        not isinstance(source.get(key), str) or not source[key].strip()
+        for key in ("url", "locator", "excerpt", "checked_on")
+    ):
+        return ["review record requires a primary URL, locator, excerpt and check date"]
+    if not source["url"].startswith("https://lmalloyds.com/") or source["url"] not in memo:
+        return ["review record must point to the LMA source linked from the memo"]
+    try:
+        from datetime import date
+        if date.fromisoformat(source["checked_on"]).isoformat() != source["checked_on"]:
+            raise ValueError
+    except ValueError:
+        return ["review source check date must use YYYY-MM-DD"]
+    claims = record.get("claims")
+    if not isinstance(claims, dict) or set(claims) != set(REVIEWED_CLAIMS):
+        return ["review record is missing a required claim or includes an unknown claim"]
+    failures = []
+    lines = memo.splitlines()
+    for claim_id, (prefix, classification) in REVIEWED_CLAIMS.items():
+        claim = claims[claim_id]
+        actual = [line for line in lines if line.startswith(prefix)]
+        if not isinstance(claim, dict) or claim.get("classification") != classification:
+            failures.append(f"{claim_id}: missing or wrong review classification")
+        elif len(actual) != 1 or actual[0] != claim.get("text"):
+            failures.append(
+                f"{claim_id}: protected memo wording changed or disappeared; "
+                "re-check the primary source and update the recorded review before publication"
+            )
+    return failures
+
+
+def check_reviewed_claims():
+    try:
+        memo = (ROOT / REVIEWED_MEMO).read_text(encoding="utf-8")
+        record = json.loads((ROOT / REVIEW_RECORD).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        err(f"reviewed publication claims unavailable: {exc}")
+        return
+    failures = reviewed_claim_errors(memo, record)
+    for failure in failures:
+        err(f"reviewed publication claims: {failure}")
+    if not failures:
+        ok("Reviewed publication claims match their recorded wording (not factual verification)")
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
@@ -695,6 +754,7 @@ def main():
     check_root()
     check_skill_md()
     check_examples()
+    check_reviewed_claims()
     check_signals()
     check_evals()
     check_docs()

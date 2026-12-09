@@ -164,7 +164,7 @@ This memo's confidence ceiling is moderate because the time-sensitive variables 
 | Verifiable, sustained cessation of attacks aligned with a Gaza-conflict resolution | Reduces structural exposure; underwriting de-escalates with a lag against listed-area updates | `[analyst-judgment]` |
 | Houthi targeting expansion to a wider set of flag states or to cargo categories previously avoided | Increases structural exposure; widens premium and clause-trigger scope | `[analyst-judgment]` |
 | Coalition drawdown without Houthi de-escalation | Increases exposure; market price should reprice toward reduced naval-coverage premium | `[analyst-judgment]` |
-| Lloyd's JWC removes Red Sea / Gulf of Aden from listed areas | Material market-pricing shift; underwriting must re-calibrate without the standard premium mechanism | `[analyst-judgment]` |
+| Lloyd's JWC removes Red Sea / Gulf of Aden from listed areas | Review any change in the terms quoted for the voyage; delisting alone does not establish the rate or amend the contract | `[analyst-judgment]` |
 | New OFAC designations of entities operating in Red Sea / Bab-el-Mandeb shipping | Sanctions-screening re-baselining; does not directly change war-risk pricing | `[analyst-judgment]` |
 | IEA OMR or other primary trade-flow source reports sustained recovery of Suez transit volumes | Confirms commercial normalization signal; underwriting may follow | `[analyst-judgment]` |
 
