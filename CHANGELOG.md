@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.0.1 (2026-12-09)
+
+- Pin source-reviewed insurance claims and require re-review when they change. Distinguish JWC listed areas from contract-specific premiums; reject invalid route inputs and compare estimates before rounding.
+
 - Expose `elapsed_days_unrounded` for comparisons against caller-supplied time
   thresholds. Leave the rounded `elapsed_days` display unchanged.
 - Reject unknown fields and non-numeric values in chokepoint scenarios. Compute
