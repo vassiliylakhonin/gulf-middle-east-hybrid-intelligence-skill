@@ -19,5 +19,10 @@
       "classification": "conditional-analyst-judgment",
       "text": "| Lloyd's JWC removes Red Sea / Gulf of Aden from listed areas | Review any change in the terms quoted for the voyage; delisting alone does not establish the rate or amend the contract | `[analyst-judgment]` |"
     }
+  },
+  "decision_sections_sha256": {
+    "Bottom line": "6970c8df82cf1f52f0e379ce80934f1b57460edffa616612aa055b4e3af32f3d",
+    "Role-based implications": "ac016b53633892b2abb10f11fc609edde0fecdcdf08f3788bededccc4d400f28",
+    "Trigger points and indicators": "ea65a798d295877673adefdc32624994f65358ec086548dc566a9bd4fe874527"
   }
 }

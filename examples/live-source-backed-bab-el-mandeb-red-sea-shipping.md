@@ -13,7 +13,7 @@
 
 ## Bottom line
 
-For a marine war-risk underwriter or industrial charterer, Bab-el-Mandeb / Red Sea transit risk is structurally elevated relative to the pre-2024 baseline and structurally lower than the peak intensity months of the Houthi attack campaign. The binding exposure for the next 6–12 months is not whether the route is "safe" — it is **(a)** how the multinational naval presence (CTF 153 under Combined Maritime Forces; allied national missions) is sustained or drawn down, **(b)** Houthi posture conditioning on the broader Israel-Gaza / Iran-aligned proxy file, and **(c)** Lloyd's Joint War Committee listed-areas perimeter and its translation into market premium and clause triggers. Structural factors point to elevated, volatile risk pricing rather than a return to pre-2024 norms.
+This dated example does not establish current route safety, coverage or premium. For a pricing or routing decision, obtain current route advisories, confirm the applicable JWC edition and policy notice terms, and obtain the insurer's quote for the named voyage. Treat listed-area status as a review trigger, not an automatic change to the price, coverage or contract.
 
 ## Scope and evidence mode
 
@@ -129,7 +129,7 @@ Concentrated exposures for a typical underwriter or charterer: **(1)** pricing b
 | Indicator | Source | Posture change if triggered | Provenance |
 |---|---|---|---|
 | UKMTO issues warning of widened or intensified attack pattern in Red Sea / Gulf of Aden | UKMTO advisories (https://www.ukmto.org/indian-ocean) — `[verify]` | Immediate underwriting re-pricing cycle; charterer reviews active voyages in transit | `[analyst-judgment]` |
-| Lloyd's JWC updates listed-areas to widen perimeter, add conditions, or remove the Red Sea | Lloyd's JWC — `[verify]` | Market-wide pricing adjustment; charter-clause re-negotiation cycle | `[analyst-judgment]` |
+| Lloyd's JWC updates listed-areas to widen perimeter, add conditions, or remove the Red Sea | Lloyd's JWC — `[verify]` | Review the affected voyage, contract notice and broker quote; do not assume automatic repricing | `[analyst-judgment]` |
 | Combined Maritime Forces / CTF 153 announces force-posture change (additional escort capacity, rotation, drawdown) | CMF (https://combinedmaritimeforces.com/) — retrieved 2026-05-15; check operational announcements | Underwriting re-pricing; charterer voyage planning | `[analyst-judgment]` |
 | Houthi political statement or operational pattern materially shifts (linked to Israel-Gaza file or Iran-US negotiation file) | Credible reporting and Houthi own statements cross-checked — `[verify]` | Probability re-estimate of duration regime | `[analyst-judgment]` |
 | IMO Maritime Safety Committee resolution on Red Sea security | IMO (https://www.imo.org/) — structural; retrieved 2026-05-15 | Compliance and clause review; longer-term framework input | `[analyst-judgment]` |

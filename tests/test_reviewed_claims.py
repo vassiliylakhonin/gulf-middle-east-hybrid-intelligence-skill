@@ -48,3 +48,17 @@ class ReviewedClaimTests(unittest.TestCase):
         self.assertRegex(reviewed_claim_errors(self.memo, record)[0], r"listing-notice:.*classification")
         source_link = self.record["source"]["url"]
         self.assertTrue(reviewed_claim_errors(self.memo.replace(source_link, ""), self.record))
+
+
+    def test_new_unreviewed_claim_is_held_even_when_protected_lines_stay_intact(self):
+        changed = self.memo.replace("## Bottom line\n", "## Bottom line\n\n"
+                             'Listing automatically increases the premium; apply the additional charge now.' "\n", 1)
+        self.assertNotEqual(changed, self.memo)
+        self.assertTrue(any("Bottom line: decision section" in item
+                            for item in reviewed_claim_errors(changed, self.record)))
+
+    def test_decision_section_cannot_be_split_by_another_top_level_heading(self):
+        changed = self.memo.replace("## Bottom line\n", "## Bottom line\n\n## New subsection\n", 1)
+        self.assertNotEqual(changed, self.memo)
+        self.assertTrue(any("Bottom line: decision section" in item
+                            for item in reviewed_claim_errors(changed, self.record)))

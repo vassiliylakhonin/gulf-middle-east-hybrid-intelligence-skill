@@ -8,6 +8,7 @@ This is a structural check — it does not verify factual correctness.
 import json
 import re
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -687,6 +688,31 @@ REVIEWED_CLAIMS = {
 }
 
 
+# Limit explicit review to the decision sections of the registered example.
+DECISION_SECTIONS = {'Bottom line': 'Scope and evidence mode', 'Role-based implications': 'Trigger points and indicators', 'Trigger points and indicators': 'Unknowns'}
+TOP_HEADING = re.compile(r"^ {0,3}#{1,2}[ \t]+(.+?)[ \t]*#*[ \t]*$", re.M)
+
+
+def decision_section_errors(memo, recorded):
+    """Hold added, removed or changed text in the selected decision sections."""
+    if not isinstance(recorded, dict) or set(recorded) != set(DECISION_SECTIONS):
+        return ["decision review record is missing a required section or contains an unknown one"]
+    headings = list(TOP_HEADING.finditer(memo))
+    errors = []
+    for name, following in DECISION_SECTIONS.items():
+        positions = [i for i, h in enumerate(headings) if h[1].casefold() == name.casefold()]
+        if (len(positions) != 1 or positions[0] + 1 >= len(headings)
+                or headings[positions[0] + 1][1] != following):
+            errors.append(f"{name}: decision section is missing, duplicated or split; re-check before release")
+            continue
+        i = positions[0]
+        block = memo[headings[i].end():headings[i + 1].start()].strip("\n")
+        expected = recorded[name]
+        if not isinstance(expected, str) or sha256(block.encode("utf-8")).hexdigest() != expected:
+            errors.append(f"{name}: decision section changed; re-check critical statements before release")
+    return errors
+
+
 def reviewed_claim_errors(memo, record):
     """Match the reviewed text; never infer whether a source entails a claim."""
     if not isinstance(record, dict) or record.get("memo") != REVIEWED_MEMO:
@@ -708,7 +734,7 @@ def reviewed_claim_errors(memo, record):
     claims = record.get("claims")
     if not isinstance(claims, dict) or set(claims) != set(REVIEWED_CLAIMS):
         return ["review record is missing a required claim or includes an unknown claim"]
-    failures = []
+    failures = decision_section_errors(memo, record.get("decision_sections_sha256"))
     lines = memo.splitlines()
     for claim_id, (prefix, classification) in REVIEWED_CLAIMS.items():
         claim = claims[claim_id]
