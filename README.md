@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.vassiliylakhonin/gulf-middle-east-compliance-server -->
+
 # Gulf + Middle East Intelligence Skill
 
 **Draft decision memos on Gulf and Middle East banking, energy flows, and maritime disruption.**
